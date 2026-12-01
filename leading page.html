@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriela Bordelois · Abogada e Ingeniera Agrónoma</title>
+<meta name="description" content="Gabriela Bordelois: abogada e ingeniera agrónoma. Docente de derecho ambiental y derecho administrativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   1. COLORES Y TIPOGRAFÍA (cambiar acá cambia toda la página)
+   ========================================================= */
+:root{
+  --verde-profundo:#1F3A2E;   /* color principal: fondo de portada y títulos */
+  --verde-medio:#3E6B4F;      /* acentos secundarios */
+  --salvia:#A9BFA4;           /* detalles suaves */
+  --arena:#F5F0E6;            /* fondo general */
+  --arena-oscura:#E8DFCC;     /* fondos de tarjetas */
+  --terracota:#B5653B;        /* color de acento (botones, subrayados) */
+  --texto:#24302A;            /* texto principal */
+  --texto-suave:#5A665F;      /* texto secundario */
+  --blanco:#FFFDF8;
+
+  --fuente-titulos:'Fraunces', Georgia, serif;
+  --fuente-texto:'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+
+  --ancho-max:1120px;
+  --radio:14px;
+}
+
+/* =========================================================
+   2. ESTILOS GENERALES
+   ========================================================= */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--fuente-texto);
+  font-size:1.0625rem;
+  line-height:1.65;
+  color:var(--texto);
+  background:var(--arena);
+}
+a{color:inherit}
+.contenedor{max-width:var(--ancho-max);margin:0 auto;padding:0 1.5rem}
+section{padding:5.5rem 0}
+.etiqueta{
+  font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--terracota);font-weight:600;margin-bottom:.75rem;display:block
+}
+h1,h2,h3{font-family:var(--fuente-titulos);color:var(--verde-profundo);line-height:1.15;font-weight:600}
+h2{font-size:clamp(1.9rem,3.6vw,2.6rem);margin-bottom:1.5rem}
+h3{font-size:1.25rem;margin-bottom:.4rem}
+p+p{margin-top:1rem}
+
+/* =========================================================
+   3. MENÚ SUPERIOR
+   ========================================================= */
+.menu{
+  position:sticky;top:0;z-index:50;
+  background:rgba(245,240,230,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--arena-oscura)
+}
+.menu .contenedor{display:flex;align-items:center;justify-content:space-between;height:64px}
+.marca{font-family:var(--fuente-titulos);font-weight:700;font-size:1.15rem;color:var(--verde-profundo);text-decoration:none}
+.menu ul{list-style:none;display:flex;gap:1.75rem}
+.menu ul a{text-decoration:none;font-weight:500;color:var(--texto-suave);font-size:.95rem}
+.menu ul a:hover{color:var(--terracota)}
+.boton-menu{display:none;background:none;border:0;cursor:pointer;padding:.5rem}
+.boton-menu span{display:block;width:24px;height:2px;background:var(--verde-profundo);margin:5px 0;transition:.3s}
+
+/* =========================================================
+   4. PORTADA
+   ========================================================= */
+.portada{
+  background:var(--verde-profundo);color:var(--arena);
+  padding:6rem 0 0;position:relative;overflow:hidden
+}
+.portada .contenedor{display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;align-items:center}
+.portada .etiqueta{color:var(--salvia)}
+.portada h1{color:var(--blanco);font-size:clamp(2.6rem,6vw,4.4rem);font-weight:700;margin-bottom:.6rem}
+.titulos{font-size:1.2rem;color:var(--salvia);margin-bottom:1.75rem;font-weight:500}
+.frase{
+  font-family:var(--fuente-titulos);font-style:italic;font-size:clamp(1.25rem,2.2vw,1.6rem);
+  line-height:1.4;border-left:3px solid var(--terracota);padding-left:1.25rem;margin-bottom:2.25rem;max-width:34ch
+}
+.botones{display:flex;flex-wrap:wrap;gap:1rem}
+.boton{
+  display:inline-block;padding:.85rem 1.6rem;border-radius:999px;font-weight:600;
+  text-decoration:none;transition:transform .2s, background .2s;border:2px solid transparent;cursor:pointer;font-size:1rem;font-family:inherit
+}
+.boton:hover{transform:translateY(-2px)}
+.boton-principal{background:var(--terracota);color:var(--blanco)}
+.boton-principal:hover{background:#9e5530}
+.boton-secundario{border-color:var(--salvia);color:var(--arena);background:transparent}
+.monograma{
+  justify-self:center;width:min(320px,80%);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, var(--verde-medio), #16291F);
+  display:grid;place-items:center;position:relative;
+  box-shadow:0 30px 60px rgba(0,0,0,.25)
+}
+.monograma span{font-family:var(--fuente-titulos);font-size:5.5rem;color:var(--arena);font-weight:600;letter-spacing:.02em}
+.monograma::after{
+  content:"";position:absolute;inset:-14px;border-radius:50%;border:1px dashed var(--salvia);opacity:.6
+}
+.paisaje{display:block;width:100%;height:auto;margin-top:4rem}
+
+/* =========================================================
+   5. SOBRE MÍ
+   ========================================================= */
+.sobre .contenedor{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start}
+.cifras{display:grid;gap:1rem}
+.cifra{background:var(--blanco);border-radius:var(--radio);padding:1.4rem 1.5rem;border-left:4px solid var(--verde-medio)}
+.cifra strong{display:block;font-family:var(--fuente-titulos);font-size:1.2rem;color:var(--verde-profundo)}
+.cifra small{color:var(--texto-suave);font-size:.95rem}
+
+/* =========================================================
+   6. CONOCIMIENTOS
+   ========================================================= */
+.conocimientos{background:var(--blanco)}
+.grilla{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1rem}
+.tarjeta{
+  background:var(--arena);border-radius:var(--radio);padding:1.75rem;
+  transition:transform .25s, box-shadow .25s
+}
+.tarjeta:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(31,58,46,.1)}
+.icono{width:46px;height:46px;border-radius:12px;background:var(--verde-profundo);display:grid;place-items:center;margin-bottom:1rem}
+.icono svg{width:24px;height:24px;stroke:var(--arena);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tarjeta p{color:var(--texto-suave);font-size:.98rem}
+
+/* =========================================================
+   7. TRAYECTORIA
+   ========================================================= */
+.linea{position:relative;margin-top:1rem;padding-left:2rem;border-left:2px solid var(--salvia)}
+.hito{position:relative;margin-bottom:2.25rem}
+.hito:last-child{margin-bottom:0}
+.hito::before{
+  content:"";position:absolute;left:calc(-2rem - 8px);top:.35rem;width:14px;height:14px;border-radius:50%;
+  background:var(--terracota);border:3px solid var(--arena)
+}
+.hito .tipo{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--verde-medio);font-weight:600}
+.hito p{color:var(--texto-suave)}
+.formacion{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.5rem}
+.chip{background:var(--verde-profundo);color:var(--arena);padding:.55rem 1.1rem;border-radius:999px;font-size:.95rem;font-weight:500}
+
+/* =========================================================
+   8. INTERESES
+   ========================================================= */
+.intereses{background:var(--arena-oscura)}
+.lista-intereses{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-top:1rem}
+.interes{display:flex;gap:1rem;align-items:flex-start;background:var(--blanco);padding:1.4rem;border-radius:var(--radio)}
+.interes .num{font-family:var(--fuente-titulos);font-size:1.6rem;color:var(--terracota);line-height:1;min-width:2rem}
+
+/* =========================================================
+   9. CONTACTO
+   ========================================================= */
+.contacto{background:var(--verde-profundo);color:var(--arena);text-align:center}
+.contacto h2{color:var(--blanco)}
+.contacto p{max-width:52ch;margin:0 auto 2rem;color:var(--salvia)}
+.correo{font-family:var(--fuente-titulos);font-size:clamp(1.1rem,3vw,1.6rem);color:var(--blanco);word-break:break-all;margin-bottom:1.5rem;display:block}
+.pendiente{
+  display:inline-block;margin-top:2rem;font-size:.9rem;color:var(--salvia);
+  border:1px dashed var(--salvia);border-radius:999px;padding:.45rem 1rem
+}
+.aviso{min-height:1.5rem;margin-top:1rem;font-size:.95rem;color:var(--salvia)}
+
+footer{background:#16291F;color:var(--salvia);text-align:center;padding:1.75rem 0;font-size:.9rem}
+
+/* Animación suave al aparecer */
+/* El contenido siempre es visible; la animación solo se suma si el navegador la soporta */
+.anim .aparecer{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
+.anim .aparecer.visible{opacity:1;transform:none}
+
+/* =========================================================
+   10. ADAPTACIÓN A TABLETS Y CELULARES
+   ========================================================= */
+@media (max-width:900px){
+  .grilla{grid-template-columns:repeat(2,1fr)}
+  .sobre .contenedor{grid-template-columns:1fr;gap:2.5rem}
+}
+@media (max-width:720px){
+  section{padding:4rem 0}
+  .boton-menu{display:block}
+  .menu ul{
+    position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;
+    background:var(--arena);border-bottom:1px solid var(--arena-oscura);
+    max-height:0;overflow:hidden;transition:max-height .35s ease
+  }
+  .menu ul.abierto{max-height:400px}
+  .menu ul li a{display:block;padding:1rem 1.5rem}
+  .portada{padding-top:3.5rem}
+  .portada .contenedor{grid-template-columns:1fr;gap:2.5rem}
+  .monograma{width:180px;order:-1;justify-self:start}
+  .monograma span{font-size:3.2rem}
+  .grilla,.lista-intereses{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+  .aparecer{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= MENÚ ================= -->
+<nav class="menu" aria-label="Navegación principal">
+  <div class="contenedor">
+    <a href="#inicio" class="marca">G. Bordelois</a>
+    <button class="boton-menu" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul id="enlaces">
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#conocimientos">Conocimientos</a></li>
+      <li><a href="#trayectoria">Trayectoria</a></li>
+      <li><a href="#intereses">Intereses</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= PORTADA ================= -->
+<header class="portada" id="inicio">
+  <div class="contenedor">
+    <div>
+      <span class="etiqueta">Derecho ambiental · Derecho administrativo</span>
+      <h1>Gabriela Bordelois</h1>
+      <p class="titulos">Abogada · Ingeniera Agrónoma · Docente</p>
+      <p class="frase">Entre la tierra y la ley: conocer el ambiente para comprender y enseñar el derecho que lo protege.</p>
+      <div class="botones">
+        <a href="#contacto" class="boton boton-principal">Contactarme</a>
+        <a href="#trayectoria" class="boton boton-secundario">Ver trayectoria</a>
+      </div>
+    </div>
+    <!-- Monograma. Si querés una foto, se reemplaza este bloque por la imagen. -->
+    <div class="monograma" aria-hidden="true"><span>GB</span></div>
+  </div>
+  <!-- Ilustración: campo sembrado y horizonte -->
+  <svg class="paisaje" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 90 C 240 40, 480 120, 720 80 S 1200 30, 1440 70 L1440 160 L0 160 Z" fill="#3E6B4F" opacity=".55"/>
+    <path d="M0 115 C 300 80, 560 150, 860 110 S 1260 85, 1440 105 L1440 160 L0 160 Z" fill="#A9BFA4" opacity=".45"/>
+    <path d="M0 135 C 360 115, 720 160, 1080 130 S 1340 125, 1440 132 L1440 160 L0 160 Z" fill="#F5F0E6"/>
+  </svg>
+</header>
+
+<main>
+
+<!-- ================= SOBRE MÍ ================= -->
+<section class="sobre" id="sobre-mi">
+  <div class="contenedor aparecer">
+    <div>
+      <span class="etiqueta">Sobre mí</span>
+      <h2>Dos formaciones, una misma mirada</h2>
+    </div>
+    <div>
+      <p>Soy abogada e ingeniera agrónoma. Esa doble formación me permite abordar las cuestiones ambientales desde dos lugares: el conocimiento técnico del suelo, los recursos y la producción, y el análisis jurídico de las normas, las instituciones y las decisiones que los regulan.</p>
+      <p>Me dedico a la docencia de la teoría y los conceptos del derecho ambiental y del derecho administrativo, incluso en el nivel de posgrado, donde enseño la teoría de los tratados de derecho ambiental internacional. También analizo y comento fallos.</p>
+      <div class="cifras" style="margin-top:2rem">
+        <div class="cifra"><strong>Docencia de posgrado</strong><small>Derecho ambiental internacional y teoría de los tratados</small></div>
+        <div class="cifra"><strong>Doctorado en curso</strong><small>Facultad de Derecho, Pontificia Universidad Católica Argentina (UCA)</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONOCIMIENTOS ================= -->
+<section class="conocimientos" id="conocimientos">
+  <div class="contenedor aparecer">
+    <span class="etiqueta">Conocimientos y habilidades</span>
+    <h2>Áreas de especialidad</h2>
+    <div class="grilla">
+      <article class="tarjeta">
+        <div class="icono"><svg viewBox="0 0 24 24"><path d="M12 22V12"/><path d="M12 12C12 7 8 4 3 4c0 5 4 8 9 8z"/><path d="M12 12c0-4 3-7 9-7 0 5-4 7-9 7z"/></svg></div>
+        <h3>Derecho ambiental</h3>
+        <p>Teoría, principios y conceptos fundamentales de la disciplina.</p>
+      </article>
+      <article class="tarjeta">
+        <div class="icono"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V10M10 21V10M14 21V10M19 21V10"/><path d="M2 10l10-6 10 6z"/></svg></div>
+        <h3>Derecho administrativo</h3>
+        <p>Organización y actuación de la Administración pública y su control.</p>
+      </article>
+      <article class="tarjeta">
+        <div class="icono"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+        <h3>Derecho ambiental internacional</h3>
+        <p>Teoría de los tratados ambientales internacionales.</p>
+      </article>
+      <article class="tarjeta">
+        <div class="icono"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg></div>
+        <h3>Análisis de jurisprudencia</h3>
+        <p>Lectura crítica y comentario de fallos.</p>
+      </article>
+      <article class="tarjeta">
+        <div class="icono"><svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20c0-4 2-7 6-7s6 3 6 7"/><path d="M12 13V6"/><path d="M12 9c-2-2-4-2-5-1M12 7c2-2 4-2 5-1"/></svg></div>
+        <h3>Ciencias agronómicas</h3>
+        <p>Formación técnica en agronomía aplicada a la comprensión de los problemas ambientales.</p>
+      </article>
+      <article class="tarjeta">
+        <div class="icono"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6M8 11h6"/></svg></div>
+        <h3>Docencia universitaria</h3>
+        <p>Enseñanza de teoría y conceptos jurídicos en grado y posgrado.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRAYECTORIA ================= -->
+<section id="trayectoria">
+  <div class="contenedor aparecer">
+    <span class="etiqueta">Experiencia, formación y proyectos</span>
+    <h2>Trayectoria</h2>
+    <div class="linea">
+      <div class="hito">
+        <span class="tipo">Docencia</span>
+        <h3>Profesora de posgrado</h3>
+        <p>Enseñanza de la teoría de los tratados de derecho ambiental internacional.</p>
+      </div>
+      <div class="hito">
+        <span class="tipo">Docencia</span>
+        <h3>Derecho ambiental y derecho administrativo</h3>
+        <p>Dictado de teoría y conceptos de ambas disciplinas, y comentario de fallos.</p>
+      </div>
+      <div class="hito">
+        <span class="tipo">Función judicial</span>
+        <h3>Ex funcionaria de la Cámara Nacional de Apelaciones en lo Contencioso Administrativo Federal</h3>
+        <p>Experiencia en la justicia federal en materia contencioso administrativa.</p>
+      </div>
+      <div class="hito">
+        <span class="tipo">Publicaciones</span>
+        <h3>Revista de Derecho Ambiental (Abeledo Perrot)</h3>
+        <p>Corresponsable del área de Derecho Administrativo Ambiental.</p>
+      </div>
+      <div class="hito">
+        <span class="tipo">Formación</span>
+        <h3>Abogada e Ingeniera Agrónoma</h3>
+        <p>Universidad de Buenos Aires (UBA).</p>
+      </div>
+      <div class="hito">
+        <span class="tipo">Investigación</span>
+        <h3>Doctorado en Derecho, en curso</h3>
+        <p>Facultad de Derecho de la Pontificia Universidad Católica Argentina (UCA).</p>
+      </div>
+    </div>
+    <div class="formacion" aria-label="Títulos">
+      <span class="chip">Abogada · UBA</span>
+      <span class="chip">Ingeniera Agrónoma · UBA</span>
+      <span class="chip">Doctoranda en Derecho · UCA</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INTERESES ================= -->
+<section class="intereses" id="intereses">
+  <div class="contenedor aparecer">
+    <span class="etiqueta">Intereses</span>
+    <h2>Lo que me mueve</h2>
+    <div class="lista-intereses">
+      <div class="interes"><span class="num">01</span><div><h3>Ciencia y derecho</h3><p>El diálogo entre el conocimiento agronómico y las respuestas jurídicas a los problemas ambientales.</p></div></div>
+      <div class="interes"><span class="num">02</span><div><h3>El ambiente en el plano internacional</h3><p>Los tratados ambientales y su incidencia en el derecho interno.</p></div></div>
+      <div class="interes"><span class="num">03</span><div><h3>La jurisprudencia</h3><p>Lo que los fallos revelan sobre cómo se aplica, en concreto, el derecho ambiental y administrativo.</p></div></div>
+      <div class="interes"><span class="num">04</span><div><h3>La enseñanza</h3><p>Transmitir teoría y conceptos con claridad a nuevas generaciones de profesionales.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section class="contacto" id="contacto">
+  <div class="contenedor aparecer">
+    <span class="etiqueta" style="color:var(--salvia)">Contacto</span>
+    <h2>Conversemos</h2>
+    <p>Para consultas académicas, propuestas docentes o intercambios sobre derecho ambiental y administrativo, escribime.</p>
+    <span class="correo" id="correo">gabrielabordelois@hotmail.com</span>
+    <div class="botones" style="justify-content:center">
+      <a class="boton boton-principal" href="mailto:gabrielabordelois@hotmail.com">Enviar un correo</a>
+      <button class="boton boton-secundario" id="copiar" type="button">Copiar dirección</button>
+    </div>
+    <div class="aviso" id="aviso" role="status"></div>
+    <span class="pendiente">LinkedIn y otras redes: pendientes de configuración</span>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="contenedor">© <span id="anio"></span> Gabriela Bordelois · Abogada e Ingeniera Agrónoma</div>
+</footer>
+
+<script>
+/* Menú en celulares */
+const botonMenu=document.querySelector('.boton-menu');
+const enlaces=document.getElementById('enlaces');
+botonMenu.addEventListener('click',()=>{
+  const abierto=enlaces.classList.toggle('abierto');
+  botonMenu.setAttribute('aria-expanded',abierto);
+});
+enlaces.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  enlaces.classList.remove('abierto');botonMenu.setAttribute('aria-expanded',false);
+}));
+
+/* Botón copiar correo */
+document.getElementById('copiar').addEventListener('click',async()=>{
+  const aviso=document.getElementById('aviso');
+  const correo=document.getElementById('correo').textContent.trim();
+  try{await navigator.clipboard.writeText(correo);aviso.textContent='Dirección copiada.';}
+  catch(e){aviso.textContent='No se pudo copiar automáticamente: seleccioná la dirección de arriba.';}
+});
+
+/* Aparición suave de secciones */
+const obs=('IntersectionObserver' in window)?new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+},{threshold:.12}):null;
+if(obs){
+  document.documentElement.classList.add('anim');
+  document.querySelectorAll('.aparecer').forEach(el=>obs.observe(el));
+  /* Seguridad: si algo falla, a los 1,5 s se muestra todo */
+  setTimeout(()=>document.querySelectorAll('.aparecer').forEach(el=>el.classList.add('visible')),1500);
+}
+
+/* Año automático */
+document.getElementById('anio').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
