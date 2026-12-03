@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plazos sin sorpresas · Calculadora de plazos procesales</title>
+<style>
+:root{--azul:#173b57;--acento:#0f766e;--fondo:#f3f5f7;--tarjeta:#fff;--texto:#1d2b36;--suave:#5d6b77;--borde:#d5dde4;--rojo:#b42318;--ambar:#fff4cc}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.5}
+header{background:var(--azul);color:#fff;padding:1.4rem 1rem}
+header div,main{max-width:1080px;margin:0 auto}
+h1{margin:0;font-size:1.7rem} header p{margin:.2rem 0 0;opacity:.85}
+main{padding:1rem}
+.aviso-fijo{position:sticky;top:0;z-index:5;background:var(--ambar);border-bottom:1px solid #e6c65c;text-align:center;font-weight:600;padding:.5rem 1rem;font-size:.95rem}
+section{background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;padding:1.2rem;margin-bottom:1rem}
+h2{margin:0 0 .8rem;font-size:1.15rem;color:var(--azul)} h3{margin:1.2rem 0 .5rem;font-size:1rem}
+.grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;align-items:start}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.25rem}
+input,select,textarea,button{font:inherit;color:inherit}
+input[type=text],input[type=time],select,textarea{width:100%;padding:.5rem .6rem;border:1px solid var(--borde);border-radius:8px;background:#fff}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #7cc4bc;outline-offset:1px}
+.ayuda{font-size:.83rem;color:var(--suave);margin-top:.25rem}
+.error{color:var(--rojo);font-size:.87rem;font-weight:600;margin-top:.25rem}
+.error:empty{display:none}
+.mal{border-color:var(--rojo)!important;background:#fff1f0!important}
+.check{display:flex;gap:.5rem;align-items:flex-start;font-weight:500} .check input{margin-top:.3rem}
+.botones{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center}
+button{border:1px solid var(--acento);background:#fff;color:var(--acento);border-radius:8px;padding:.55rem 1rem;font-weight:600;cursor:pointer}
+button.principal{background:var(--acento);color:#fff}
+button.quitar{border-color:var(--borde);color:var(--rojo);padding:.3rem .6rem}
+.destacado{background:var(--azul);color:#fff;border-radius:12px;padding:1.2rem;text-align:center}
+.destacado .fecha{font-size:clamp(1.6rem,6vw,2.6rem);font-weight:800;line-height:1.2}
+.destacado .gracia{margin-top:.7rem;border-top:1px solid #ffffff44;padding-top:.7rem}
+.alerta{background:var(--ambar);border-left:4px solid #d9a400;padding:.6rem .8rem;border-radius:6px;margin-top:.7rem;font-size:.93rem}
+.meses{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1rem}
+.mes{break-inside:avoid} .mes h4{margin:0 0 .3rem;text-transform:capitalize}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.dias b{font-size:.75rem;color:var(--suave)}
+.dia{min-height:44px;border:1px solid var(--borde);border-radius:6px;font-size:.78rem;padding:1px}
+.dia strong{display:block;font-size:.95rem;line-height:1.2;color:var(--acento)}
+.vacio{border:0}
+.contado{background:#e3f4f1}.finde{background:#eceff2}.feriado{background:#fde2e1}.feria{background:#ece4fb}.inhabil{background:#ffe9cc}
+.notif{border:2px solid var(--azul)}
+.vence{background:var(--azul);color:#fff;border-color:var(--azul)} .vence strong{color:#fff}
+.engracia{border:2px dashed #b7791f;background:var(--ambar)}
+.leyenda{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem;font-size:.82rem}
+.leyenda span{padding:.1rem .6rem;border-radius:6px;border:1px solid var(--borde)}
+.cartel{background:#ffdf3d;border:3px solid #8a1c12;color:#5c1009;border-radius:8px;padding:.8rem;font-weight:800;text-align:center;margin-bottom:1rem}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{border-bottom:1px solid var(--borde);padding:.35rem;text-align:left;vertical-align:top}
+#tabla{min-width:760px} #tabla input,#tabla select{padding:.35rem}
+textarea{min-height:110px;font-family:ui-monospace,Consolas,monospace;font-size:.85rem}
+#solo-impresion{display:none}
+@media (max-width:520px){main{padding:.6rem}section{padding:.9rem}.botones button{flex:1 1 100%}}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:11pt} .no-imprimir{display:none!important}
+  .aviso-fijo{position:static} section{border:0;padding:.3rem 0}
+  #solo-impresion{display:block;white-space:pre-wrap}
+}
+</style>
+</head>
+<body>
+<header><div><h1>Plazos sin sorpresas</h1><p>Calculadora de plazos procesales</p></div></header>
+<div class="aviso-fijo">⚠️ Verificá siempre con las acordadas vigentes de tu jurisdicción</div>
+<main>
+<noscript><section>Para usar la calculadora tenés que habilitar JavaScript.</section></noscript>
+
+<section class="no-imprimir">
+<h2>1. Datos del plazo</h2>
+<form id="form" autocomplete="off" novalidate>
+<div class="grilla">
+  <div><label for="fecha">Fecha de notificación</label>
+    <input type="text" id="fecha" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10">
+    <div class="error" id="e-fecha" role="alert"></div>
+    <div class="ayuda">Ingresá la fecha en que la notificación ya produjo efectos (la app no calcula días de nota ni la fecha de la notificación electrónica).</div></div>
+  <div><label for="tipo">Tipo de plazo</label>
+    <select id="tipo"><option value="habiles">Días hábiles judiciales</option><option value="corridos">Días corridos</option><option value="meses">Meses</option></select></div>
+  <div><label for="cantidad">Cantidad</label>
+    <input type="text" id="cantidad" inputmode="numeric">
+    <div class="error" id="e-cantidad" role="alert"></div></div>
+  <div><label for="juris">Jurisdicción</label><select id="juris"></select></div>
+  <div><label class="check"><input type="checkbox" id="gracia"> Mostrar plazo de gracia</label>
+    <label for="horas">Horas hábiles del día siguiente</label>
+    <select id="horas"><option>2</option><option>4</option></select></div>
+  <div><label for="inicio">Inicio del horario judicial</label>
+    <input type="time" id="inicio" value="07:30">
+    <div class="error" id="e-inicio" role="alert"></div>
+    <div class="ayuda">Valor de ejemplo: verificá el horario de tu juzgado.</div></div>
+  <div id="caja-suspende"><label class="check"><input type="checkbox" id="suspende"> La feria suspende el plazo</label>
+    <div class="ayuda">Solo para días corridos y meses.</div></div>
+</div>
+<div class="botones">
+  <button class="principal" type="submit">Calcular vencimiento</button>
+  <button type="button" id="ejemplo">Probar con el ejemplo</button>
+</div>
+<div class="error" id="e-general" role="alert"></div>
+</form>
+</section>
+
+<section id="resultado" hidden aria-live="polite">
+<h2>2. Resultado</h2>
+<div class="destacado" id="destacado"></div>
+<div id="alertas"></div>
+<div class="botones no-imprimir">
+  <button type="button" class="principal" id="copiar">Copiar resumen</button>
+  <button type="button" id="ics">Descargar vencimiento (.ics)</button>
+  <button type="button" id="imprimir">Imprimir</button>
+  <span id="estado" role="status"></span>
+</div>
+<h3>Resumen</h3>
+<div id="solo-impresion"></div>
+<textarea id="resumen" class="no-imprimir" readonly aria-label="Resumen del cálculo"></textarea>
+<h3>Calendario</h3>
+<div class="leyenda"><span class="contado">Contado (1, 2, 3…)</span><span class="notif">Notificación</span><span class="finde">Fin de semana</span><span class="feriado">Feriado</span><span class="feria">Feria</span><span class="inhabil">Inhábil</span><span class="vence">Vencimiento</span><span class="engracia">Gracia</span></div>
+<div class="meses" id="calendario"></div>
+<h3>Días excluidos</h3>
+<table><thead><tr><th>Fecha</th><th>Motivo</th></tr></thead><tbody id="excluidos"></tbody></table>
+</section>
+
+<section class="no-imprimir">
+<h2>3. Feriados, ferias y días inhábiles</h2>
+<div class="cartel">VALORES DE EJEMPLO – reemplazar con los vigentes según las acordadas de cada jurisdicción y el calendario oficial de feriados</div>
+<div style="max-width:240px"><label for="vigente">Vigente desde</label>
+  <input type="text" id="vigente" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" autocomplete="off">
+  <div class="error" id="e-vigente" role="alert"></div></div>
+<p class="ayuda">Los fines de semana se excluyen solos. «Todas» se aplica a cualquier jurisdicción. Si «Hasta» queda vacío, es un solo día.</p>
+<div class="error" id="e-tabla" role="alert"></div>
+<div class="scroll"><table id="tabla"><thead><tr><th>Desde</th><th>Hasta</th><th>Tipo</th><th>Jurisdicción</th><th>Motivo</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="botones"><button type="button" id="agregar">+ Agregar fila</button><button type="button" id="vaciar">Vaciar tabla</button></div>
+
+<h3>Pegar una tabla</h3>
+<label for="pegado">Copiala desde Excel o desde la página oficial y pegala acá: se carga sola.</label>
+<textarea id="pegado" placeholder="Desde	Hasta	Tipo	Jurisdicción	Motivo&#10;dd/mm/aaaa		Feriado	Todas	Motivo"></textarea>
+<div class="grilla">
+  <div><label for="modo">Al pegar</label><select id="modo"><option value="reemplazar">Reemplazar la tabla</option><option value="agregar">Agregar a la tabla</option></select></div>
+  <div><label for="def-tipo">Tipo, si no figura</label><select id="def-tipo"></select></div>
+  <div><label for="def-juris">Jurisdicción, si no figura</label><select id="def-juris"></select></div>
+</div>
+<div class="botones"><button type="button" id="cargar">Cargar texto</button></div>
+<div id="informe" class="alerta" role="status" hidden></div>
+</section>
+</main>
+
+<script>
+"use strict";
+const JURIS=["Nacional / Federal","CABA","Provincia de Buenos Aires","Córdoba","Santa Fe","Mendoza","Otra"];
+const TIPOS={feriado:"Feriado",feria:"Feria",inhabil:"Inhábil"};
+const DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+/* DATOS DE EJEMPLO: solo precargan la tabla. El cálculo lee siempre lo que está en pantalla. */
+const EJEMPLO_TABLA=[
+ ["07/12/2026","","feriado","Todas","EJEMPLO: feriado"],
+ ["08/12/2026","","feriado","Todas","EJEMPLO: feriado"],
+ ["24/12/2026","","inhabil","Nacional / Federal","EJEMPLO: asueto judicial"],
+ ["25/12/2026","","feriado","Todas","EJEMPLO: feriado"],
+ ["01/01/2027","","feriado","Todas","EJEMPLO: feriado"],
+ ["01/01/2027","31/01/2027","feria","Todas","EJEMPLO: feria de verano"],
+ ["19/07/2027","30/07/2027","feria","Todas","EJEMPLO: feria de invierno"]
+];
+
+const $=id=>document.getElementById(id);
+const el=(tag,attrs={},texto)=>{const e=document.createElement(tag);Object.assign(e,attrs);if(texto!==undefined)e.textContent=texto;return e};
+
+/* ---------- Fechas (en UTC, para evitar saltos horarios) ---------- */
+const crear=(a,m,d)=>{const f=new Date(Date.UTC(2000,0,1));f.setUTCFullYear(a,m-1,d);return f};
+const sumar=(f,n)=>new Date(f.getTime()+n*864e5);
+const dos=n=>String(n).padStart(2,"0");
+const fmt=f=>`${dos(f.getUTCDate())}/${dos(f.getUTCMonth()+1)}/${f.getUTCFullYear()}`;
+const largo=f=>`${DIAS[f.getUTCDay()]} ${fmt(f)}`;
+const clave=f=>f.toISOString().slice(0,10);
+const num=n=>n.toLocaleString("es-AR");
+function validar(a,m,d){
+  if(a<1900||a>2200)return null;
+  const f=crear(a,m,d);
+  return f.getUTCFullYear()===a&&f.getUTCMonth()===m-1&&f.getUTCDate()===d?f:null;
+}
+function leerFecha(t){
+  const x=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(t.trim());
+  return x?validar(+x[3],+x[2],+x[1]):null;
+}
+
+/* ---------- Tabla editable ---------- */
+const cuerpo=document.querySelector("#tabla tbody");
+function opciones(sel,pares,valor){
+  pares.forEach(([v,t])=>sel.append(el("option",{value:v},t)));
+  sel.value=valor;
+}
+const paresTipo=()=>[["","— elegir —"],...Object.entries(TIPOS)];
+const paresJuris=()=>[["","— elegir —"],...["Todas",...JURIS].map(j=>[j,j])];
+function agregarFila([desde="",hasta="",tipo="",juris="Todas",motivo=""]=[]){
+  const tr=el("tr");
+  const celda=c=>{const td=el("td");td.append(c);tr.append(td)};
+  const campo=(valor,nombre,ph)=>{const i=el("input",{type:"text",value:valor,placeholder:ph||"",autocomplete:"off"});i.setAttribute("aria-label",nombre);return i};
+  celda(campo(desde,"Desde","dd/mm/aaaa"));
+  celda(campo(hasta,"Hasta","dd/mm/aaaa"));
+  const t=el("select");t.setAttribute("aria-label","Tipo");opciones(t,paresTipo(),tipo);celda(t);
+  const j=el("select");j.setAttribute("aria-label","Jurisdicción");opciones(j,paresJuris(),juris);celda(j);
+  celda(campo(motivo,"Motivo"));
+  const b=el("button",{type:"button",className:"quitar",title:"Quitar fila"},"✕");
+  b.onclick=()=>{tr.remove();recalcular()};
+  celda(b);
+  cuerpo.append(tr);
+}
+/* Lee la tabla y marca lo que esté mal. Las filas totalmente vacías se ignoran. */
+function leerTabla(){
+  const filas=[];let malas=0;
+  [...cuerpo.rows].forEach(tr=>{
+    const c=[...tr.querySelectorAll("input,select")];
+    c.forEach(x=>x.classList.remove("mal"));
+    const [d,h,t,j,m]=c;
+    if(!d.value.trim()&&!h.value.trim()&&!t.value&&!m.value.trim())return;
+    const desde=leerFecha(d.value), hasta=h.value.trim()?leerFecha(h.value):desde;
+    let ok=true;const marcar=x=>{x.classList.add("mal");ok=false};
+    if(!desde)marcar(d);
+    if(h.value.trim()&&(!hasta||(desde&&hasta<desde)))marcar(h);
+    if(!t.value)marcar(t);
+    if(!j.value)marcar(j);
+    if(ok)filas.push({desde,hasta,tipo:t.value,juris:j.value,motivo:m.value.trim()||TIPOS[t.value]});
+    else malas++;
+  });
+  $("e-tabla").textContent=malas?`Hay ${num(malas)} fila(s) con datos incompletos o inválidos (marcadas en rojo). Corregilas o quitalas para poder calcular.`:"";
+  return {filas,malas};
+}
+
+/* ---------- Carga por pegado ---------- */
+const normal=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const ALIAS={"todas":"Todas","nacional":"Nacional / Federal","federal":"Nacional / Federal","nacional / federal":"Nacional / Federal","nacional/federal":"Nacional / Federal","nacion":"Nacional / Federal","caba":"CABA","ciudad autonoma de buenos aires":"CABA","provincia de buenos aires":"Provincia de Buenos Aires","pba":"Provincia de Buenos Aires","buenos aires":"Provincia de Buenos Aires","cordoba":"Córdoba","santa fe":"Santa Fe","mendoza":"Mendoza","otra":"Otra"};
+const tipoDe=t=>{const n=normal(t);return /\bferiado/.test(n)?"feriado":/\bferia\b/.test(n)?"feria":/inhabil|asueto/.test(n)?"inhabil":""};
+const RE_FECHA=new RegExp(`\\b(\\d{4})-(\\d{1,2})-(\\d{1,2})\\b|\\b(\\d{1,2})[/-](\\d{1,2})(?:[/-](\\d{4}|\\d{2}))?\\b|\\b(\\d{1,2})[º°]?\\s+de\\s+(${MESES.join("|")}|setiembre)(?:\\s+(?:de\\s+|del\\s+)?(\\d{4}))?`,"gi");
+function buscarFechas(texto){
+  return [...texto.matchAll(RE_FECHA)].map(x=>{
+    let d,m,a;
+    if(x[1]){a=x[1];m=+x[2];d=+x[3]}
+    else if(x[4]){d=+x[4];m=+x[5];a=x[6]}
+    else{d=+x[7];const n=x[8].toLowerCase();m=n==="setiembre"?9:MESES.indexOf(n)+1;a=x[9]}
+    if(a&&String(a).length===2)a="20"+a;
+    return {d,m,a:a?+a:null,original:x[0]};
+  });
+}
+const aTexto=f=>f?(f.a&&validar(f.a,f.m,f.d)?fmt(crear(f.a,f.m,f.d)):f.original):"";
+function interpretar(linea,defTipo,defJuris){
+  /* «20 al 31 de julio» se completa como «20 de julio al 31 de julio» */
+  linea=linea.replace(new RegExp(`\\b(\\d{1,2})[º°]?(\\s+(?:al|y|hasta el)\\s+)(\\d{1,2}[º°]?(\\s+de\\s+(?:${MESES.join("|")}|setiembre)(?:\\s+(?:de|del)\\s+\\d{4})?))`,"i"),"$1$4$2$3");
+  const celdas=linea.split(/\t|;|\|/).map(c=>c.trim());
+  const fechas=buscarFechas(linea);
+  if(!fechas.length)return null;
+  const [a,b]=fechas;
+  if(b&&!a.a&&b.a)a.a=(a.m>b.m?b.a-1:b.a);
+  /* Formato de 5 columnas, igual al de la tabla */
+  if(celdas.length>=5&&buscarFechas(celdas[0]).length===1){
+    const [d,h,t,j,...m]=celdas;
+    const fd=buscarFechas(d)[0], fh=buscarFechas(h)[0];
+    return [aTexto(fd),h?(fh?aTexto(fh):h):"",t?tipoDe(t):defTipo,j?(ALIAS[normal(j)]||""):defJuris,m.join(" ").trim()];
+  }
+  let tipo="",juris="";const resto=[];
+  celdas.forEach(c=>{
+    if(!c)return;
+    if(ALIAS[normal(c)]){juris=ALIAS[normal(c)];return}
+    if(/^(feriado|feria|inhabil|dia inhabil|asueto)( judicial| nacional)?$/.test(normal(c))){tipo=tipoDe(c);return}
+    let r=c;fechas.forEach(f=>r=r.replace(f.original,""));
+    r=r.replace(/^[\s,:.–—-]*((lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)[\s,]*)?((del?|desde|hasta|al|y|a)\s+)*[\s,:.–—-]*/i,"").replace(/[\s,:.–—-]+$/,"");
+    if(r&&!/^(al|hasta|lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)$/i.test(r))resto.push(r);
+  });
+  const motivo=resto.join(" ");
+  /* Dos fechas solo forman un rango si el texto lo indica o están en columnas separadas */
+  let hasta="";
+  if(b){
+    const i=linea.indexOf(a.original)+a.original.length, entre=linea.slice(i,linea.indexOf(b.original,i));
+    if(/^\s*(al|hasta(\s+el)?|a|-|–|—|\t|;|\|)\s*$/i.test(entre))hasta=aTexto(b);
+    else hasta="revisar";
+  }
+  return [aTexto(a),hasta,tipo||tipoDe(motivo)||defTipo,juris||defJuris,motivo];
+}
+function cargarTexto(){
+  const texto=$("pegado").value;
+  const info=$("informe");info.hidden=false;
+  const filas=[],ignoradas=[];
+  texto.split(/\r?\n/).filter(l=>l.trim()).forEach(l=>{
+    const f=interpretar(l.trim(),$("def-tipo").value,$("def-juris").value);
+    f?filas.push(f):ignoradas.push(l.trim());
+  });
+  if(!filas.length){info.textContent="No encontré fechas en el texto pegado. La tabla no se modificó.";return}
+  if($("modo").value==="reemplazar")cuerpo.textContent="";
+  filas.forEach(agregarFila);
+  info.textContent=`Se cargaron ${num(filas.length)} fila(s). Revisalas antes de usar el resultado.`+(ignoradas.length?` Líneas sin fecha que no se cargaron (${num(ignoradas.length)}): ${ignoradas.join(" · ")}`:"");
+  recalcular();
+}
+
+/* ---------- Cálculo ---------- */
+function calcular(d,filas){
+  const aplican=filas.filter(f=>f.juris==="Todas"||f.juris===d.juris);
+  const motivos=f=>{
+    const r=[],s=f.getUTCDay();
+    if(s===0||s===6)r.push({tipo:"finde",texto:"Fin de semana"});
+    aplican.forEach(x=>{if(f>=x.desde&&f<=x.hasta)r.push({tipo:x.tipo,texto:`${TIPOS[x.tipo]}: ${x.motivo}`})});
+    return r;
+  };
+  const habil=f=>!motivos(f).length;
+  const enFeria=f=>motivos(f).some(m=>m.tipo==="feria");
+  let vueltas=0;
+  const avanzar=f=>{if(++vueltas>40000)throw new Error("No se encontró una fecha de vencimiento. Revisá los rangos cargados en la tabla.");return sumar(f,1)};
+  const contados=new Map(),excluidos=new Map(),alertas=[];
+  const excluir=(f,extra)=>excluidos.set(clave(f),{fecha:f,motivo:motivos(f).map(m=>m.texto).concat(extra||[]).join(" + ")});
+  const proximoHabil=f=>{do{f=avanzar(f)}while(!habil(f));return f};
+
+  let efectiva=d.fecha;
+  if(!habil(efectiva)){
+    excluir(efectiva);
+    efectiva=proximoHabil(efectiva);
+    for(let f=sumar(d.fecha,1);f<efectiva;f=sumar(f,1))excluir(f);
+    alertas.push(`La notificación cayó en un día inhábil (${largo(d.fecha)}): se la tiene por hecha el ${largo(efectiva)}.`);
+  }
+  let f=efectiva,n=0;
+  const contar=x=>contados.set(clave(x),++n);
+
+  if(d.tipo==="habiles"){
+    while(n<d.cantidad){f=avanzar(f);habil(f)?contar(f):excluir(f)}
+  }else{
+    /* El plazo empieza a correr el día hábil siguiente */
+    const primero=proximoHabil(efectiva);
+    let total=d.cantidad;
+    if(d.tipo==="meses"){
+      const a=efectiva.getUTCFullYear(),m=efectiva.getUTCMonth()+1+d.cantidad,dia=efectiva.getUTCDate();
+      const ultimo=crear(a,m+1,0);
+      let meta=crear(a,m,dia);
+      if(dia>ultimo.getUTCDate()){meta=ultimo;alertas.push(`El mes de vencimiento no tiene día ${dia}: se toma el último día del mes (${fmt(ultimo)}).`)}
+      total=Math.round((meta-efectiva)/864e5);
+      /* Cómputo de fecha a fecha: se incluyen todos los días desde el siguiente */
+      while(n<total){f=avanzar(f);(d.suspende&&enFeria(f))?excluir(f,"suspende el plazo"):contar(f)}
+    }else{
+      for(f=sumar(efectiva,1);f<primero;f=sumar(f,1))excluir(f,"antes de que empiece a correr");
+      f=sumar(primero,-1);
+      while(n<total){f=avanzar(f);(d.suspende&&enFeria(f))?excluir(f,"suspende el plazo"):contar(f)}
+    }
+    if(!habil(f)){
+      const original=f;
+      while(!habil(f)){excluir(f,"el vencimiento se traslada");f=avanzar(f)}
+      alertas.push(`El plazo caía el ${largo(original)}, que es inhábil: pasa al ${largo(f)}.`);
+    }
+  }
+  const vence=f;
+  let gracia=null;
+  if(d.gracia){
+    gracia=proximoHabil(vence);
+    for(let x=sumar(vence,1);x<gracia;x=sumar(x,1))excluir(x);
+    if(d.tipo!=="habiles")alertas.push("Verificá que el plazo de gracia corresponda a este tipo de plazo.");
+  }
+  const fin=gracia||vence;
+  const vacios=[];
+  for(let a=d.fecha.getUTCFullYear();a<=fin.getUTCFullYear();a++)
+    if(!aplican.some(x=>x.desde.getUTCFullYear()<=a&&x.hasta.getUTCFullYear()>=a))vacios.push(a);
+  if(vacios.length)alertas.push(`La tabla no tiene ningún feriado, feria ni día inhábil para ${vacios.join(", ")} en esta jurisdicción. El resultado puede estar mal.`);
+  return {efectiva,vence,gracia,contados,excluidos,alertas,motivos};
+}
+
+/* ---------- Formulario ---------- */
+let actual=null,calculado=false;
+function leerForm(){
+  ["fecha","cantidad","inicio","vigente"].forEach(i=>{$(i).classList.remove("mal");$("e-"+i).textContent=""});
+  $("e-general").textContent="";
+  let ok=true;
+  const error=(id,t)=>{$(id).classList.add("mal");$("e-"+id).textContent=t;ok=false};
+  const fecha=leerFecha($("fecha").value);
+  if(!fecha)error("fecha",$("fecha").value.trim()?"Esa fecha no es válida. Escribila como dd/mm/aaaa.":"Ingresá la fecha de notificación.");
+  const tipo=$("tipo").value,t=$("cantidad").value.trim(),max=tipo==="meses"?120:3650;
+  const cantidad=/^(\d+|\d{1,3}(\.\d{3})+)$/.test(t)?Number(t.replace(/\./g,"")):NaN;
+  if(!(cantidad>0))error("cantidad","Ingresá un número entero mayor que cero.");
+  else if(cantidad>max)error("cantidad",`El máximo para este tipo de plazo es ${num(max)}.`);
+  const gracia=$("gracia").checked,inicio=$("inicio").value;
+  if(gracia&&!inicio)error("inicio","Indicá a qué hora empieza el horario judicial.");
+  const vig=$("vigente").value.trim();
+  if(vig&&!leerFecha(vig))error("vigente","Fecha inválida. Usá dd/mm/aaaa.");
+  const tabla=leerTabla();
+  if(tabla.malas)ok=false;
+  if(!ok){$("e-general").textContent="No se pudo calcular: revisá los campos marcados"+(tabla.malas?" y la tabla de feriados.":".");return null}
+  return {datos:{fecha,tipo,cantidad,juris:$("juris").value,gracia,inicio,horas:+$("horas").value,suspende:tipo!=="habiles"&&$("suspende").checked,vigente:vig},filas:tabla.filas};
+}
+function horario(d){
+  const [h,m]=d.inicio.split(":").map(Number);
+  return {desde:d.inicio,hasta:`${dos((h+d.horas)%24)}:${dos(m)}`};
+}
+function recalcular(){
+  $("caja-suspende").hidden=$("tipo").value==="habiles";
+  $("horas").disabled=$("inicio").disabled=!$("gracia").checked;
+  if(calculado)ejecutar();
+}
+function ejecutar(){
+  calculado=true;actual=null;$("estado").textContent="";
+  const entrada=leerForm();
+  if(!entrada){$("resultado").hidden=true;return}
+  try{
+    const d=entrada.datos;
+    actual={d,r:calcular(d,entrada.filas)};
+    mostrar(actual);
+    $("resultado").hidden=false;
+  }catch(e){$("resultado").hidden=true;$("e-general").textContent=e.message}
+}
+
+/* ---------- Resultado ---------- */
+function mostrar({d,r}){
+  const caja=$("destacado");caja.textContent="";
+  caja.append(el("div",{},"Vence el"),el("div",{className:"fecha"},largo(r.vence)));
+  if(r.gracia){const h=horario(d);caja.append(el("div",{className:"gracia"},`Plazo de gracia: ${largo(r.gracia)}, de ${h.desde} a ${h.hasta} h`))}
+  $("alertas").textContent="";
+  r.alertas.forEach(a=>$("alertas").append(el("div",{className:"alerta"},a)));
+
+  const unidad={habiles:"días hábiles judiciales",corridos:"días corridos",meses:"meses"}[d.tipo];
+  const lineas=[
+    "PLAZOS SIN SORPRESAS – Resumen",
+    `Notificación: ${largo(d.fecha)}`,
+    `Plazo: ${num(d.cantidad)} ${unidad}`,
+    `Jurisdicción: ${d.juris}`,
+    d.tipo!=="habiles"?`La feria suspende el plazo: ${d.suspende?"sí":"no"}`:null,
+    `VENCIMIENTO: ${largo(r.vence)}`,
+    r.gracia?`Plazo de gracia: ${largo(r.gracia)}, de ${horario(d).desde} a ${horario(d).hasta} h (${d.horas} horas)`:null,
+    ...r.alertas.map(a=>"Atención: "+a),
+    `Tabla de días inhábiles vigente desde: ${d.vigente||"sin indicar"}`,
+    "Calculado con una tabla editable que se precarga con VALORES DE EJEMPLO: confirmar que se hayan reemplazado por los vigentes.",
+    "Verificá siempre con las acordadas vigentes de tu jurisdicción."
+  ].filter(Boolean);
+  $("resumen").value=$("solo-impresion").textContent=lineas.join("\n");
+
+  const cal=$("calendario");cal.textContent="";
+  const fin=r.gracia||r.vence;
+  let m=crear(d.fecha.getUTCFullYear(),d.fecha.getUTCMonth()+1,1);
+  while(m<=fin){
+    const a=m.getUTCFullYear(),mm=m.getUTCMonth();
+    const mes=el("div",{className:"mes"});mes.append(el("h4",{},`${MESES[mm]} ${a}`));
+    const g=el("div",{className:"dias"});
+    ["Lu","Ma","Mi","Ju","Vi","Sá","Do"].forEach(x=>g.append(el("b",{},x)));
+    for(let i=0;i<(m.getUTCDay()+6)%7;i++)g.append(el("div",{className:"vacio"}));
+    for(let f=m;f.getUTCMonth()===mm;f=sumar(f,1)){
+      const k=clave(f),c=el("div",{className:"dia"},String(f.getUTCDate()));
+      const mot=r.motivos(f),notas=mot.map(x=>x.texto);
+      const enRango=f>=d.fecha&&f<=fin;
+      if(mot.length){const t=["feria","feriado","inhabil","finde"].find(t=>mot.some(x=>x.tipo===t));c.classList.add(t)}
+      if(r.contados.has(k)){if(!mot.length)c.classList.add("contado");c.append(el("strong",{},String(r.contados.get(k))));notas.push(`Día contado n.º ${r.contados.get(k)}`)}
+      if(!enRango)c.style.opacity=".45";
+      if(+f===+d.fecha){c.classList.add("notif");c.append(el("strong",{},"N"));notas.push("Notificación")}
+      if(+f===+r.vence){c.className="dia vence";c.append(el("div",{},"Vence"));notas.push("Vencimiento")}
+      if(r.gracia&&+f===+r.gracia){c.className="dia engracia";c.append(el("div",{},"Gracia"));notas.push("Plazo de gracia")}
+      c.title=notas.join(" · ");
+      g.append(c);
+    }
+    mes.append(g);cal.append(mes);
+    m=crear(a,mm+2,1);
+  }
+
+  const tb=$("excluidos");tb.textContent="";
+  const grupos=[];
+  [...r.excluidos.values()].sort((x,y)=>x.fecha-y.fecha).forEach(x=>{
+    const u=grupos[grupos.length-1];
+    if(u&&u.motivo===x.motivo&&+sumar(u.hasta,1)===+x.fecha)u.hasta=x.fecha;
+    else grupos.push({desde:x.fecha,hasta:x.fecha,motivo:x.motivo});
+  });
+  const agregar=(a,b)=>{const tr=el("tr");tr.append(el("td",{},a),el("td",{},b));tb.append(tr)};
+  grupos.forEach(x=>agregar(+x.desde===+x.hasta?largo(x.desde):`${largo(x.desde)} al ${largo(x.hasta)}`,x.motivo));
+  if(!grupos.length)agregar("—","No se excluyó ningún día.");
+}
+
+/* ---------- Salidas ---------- */
+async function copiar(){
+  const t=$("resumen");
+  try{await navigator.clipboard.writeText(t.value);$("estado").textContent="Resumen copiado."}
+  catch(e){t.select();$("estado").textContent=document.execCommand("copy")?"Resumen copiado.":"Seleccioná el texto del resumen y copialo a mano."}
+}
+function armarICS({d,r}){
+  const f=x=>clave(x).replace(/-/g,"");
+  const esc=t=>t.replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/([,;])/g,"\\$1");
+  const sello=new Date().toISOString().replace(/[-:]|\.\d{3}/g,"");
+  const desc=esc($("resumen").value);
+  const evento=(id,lineas,titulo,alarma)=>["BEGIN:VEVENT",`UID:${Date.now()}-${id}@plazos-sin-sorpresas`,`DTSTAMP:${sello}`,...lineas,`SUMMARY:${esc(titulo)}`,`DESCRIPTION:${desc}`,
+    ...(alarma?["BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${esc("Mañana vence el plazo")}`,"TRIGGER:-PT15H","END:VALARM"]:[]),"END:VEVENT"];
+  let l=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Plazos sin sorpresas//ES","CALSCALE:GREGORIAN",
+    ...evento("vence",[`DTSTART;VALUE=DATE:${f(r.vence)}`,`DTEND;VALUE=DATE:${f(sumar(r.vence,1))}`],`Vence plazo (${d.juris})`,true)];
+  if(r.gracia){const h=horario(d),t=x=>x.replace(":","")+"00";
+    l=l.concat(evento("gracia",[`DTSTART:${f(r.gracia)}T${t(h.desde)}`,`DTEND:${f(r.gracia)}T${t(h.hasta)}`],`Plazo de gracia (${d.juris})`))}
+  l.push("END:VCALENDAR");
+  /* Las líneas largas se parten, como pide el formato iCalendar */
+  return l.map(x=>x.match(/.{1,36}/gu).join("\r\n ")).join("\r\n")+"\r\n";
+}
+function descargar(){
+  if(!actual)return;
+  const url=URL.createObjectURL(new Blob([armarICS(actual)],{type:"text/calendar;charset=utf-8"}));
+  const a=el("a",{href:url,download:`vencimiento-${clave(actual.r.vence)}.ics`});
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+/* ---------- Inicio ---------- */
+function cargarEjemplo(){
+  const h=new Date();
+  $("fecha").value=fmt(crear(h.getFullYear(),h.getMonth()+1,h.getDate()));
+  $("tipo").value="habiles";$("cantidad").value="5";$("juris").value=JURIS[0];
+  $("gracia").checked=true;$("horas").value="2";$("inicio").value="07:30";$("suspende").checked=false;
+  calculado=true;recalcular();
+}
+opciones($("juris"),JURIS.map(j=>[j,j]),JURIS[0]);
+opciones($("def-tipo"),paresTipo(),"");
+opciones($("def-juris"),paresJuris(),"Todas");
+EJEMPLO_TABLA.forEach(agregarFila);
+$("form").addEventListener("submit",e=>{e.preventDefault();ejecutar()});
+$("form").addEventListener("change",recalcular);
+$("tabla").addEventListener("change",recalcular);
+$("vigente").addEventListener("change",recalcular);
+["fecha","vigente"].forEach(id=>$(id).addEventListener("input",e=>{
+  const v=e.target.value;
+  if(e.inputType==="insertText"&&/^(\d{2}|\d{2}\/\d{2})$/.test(v))e.target.value=v+"/";
+  if(/^\d{8}$/.test(v))e.target.value=`${v.slice(0,2)}/${v.slice(2,4)}/${v.slice(4)}`;
+}));
+$("ejemplo").onclick=cargarEjemplo;
+$("agregar").onclick=()=>agregarFila();
+$("vaciar").onclick=()=>{if(confirm("¿Vaciar toda la tabla de feriados, ferias e inhábiles?")){cuerpo.textContent="";recalcular()}};
+$("cargar").onclick=cargarTexto;
+$("pegado").addEventListener("paste",()=>setTimeout(cargarTexto,0));
+$("copiar").onclick=copiar;
+$("ics").onclick=descargar;
+$("imprimir").onclick=()=>window.print();
+cargarEjemplo();
+</script>
+</body>
+</html>
